@@ -9,7 +9,6 @@ import flet as ft
 from flet import Container, Row
 import inspect
 from flet_datatable2 import DataTable2, DataRow2, DataColumnSize, DataColumn2
-import stdiomask
 
 @ft.control
 class UniversalDateInput(ft.Container):
@@ -207,9 +206,8 @@ def init_database():
         url, 
         key,
     )
+          
 
-
-            
                     
 @ft.control
 class Page_Switch_Button(ft.Button):
@@ -987,7 +985,7 @@ class Workout_Card_Page():
                 self.date_field = UniversalDateInput(page=self.app_page)
                 date_format = "%Y-%m-%d"
                 datetime_obj = datetime.datetime.strptime(workout['date'], date_format)
-                self.date_field.selected_date = datetime_obj
+                self.date_field.selected_date = datetime_obj.strftime("%m/%d/%Y")
                 self.date_field.date_selected_text.value = workout['date']
 
                 self.notes_field = ft.TextField(
@@ -1053,8 +1051,7 @@ class Workout_Card_Page():
 
         self.app_connector.edit_workout(self.app_connector.workout, edited_name, edited_date, edited_notes)
         
-        await self.app_page.push_route('/home')
-        await self.app_page.push_route('/card')
+        await self.app_page.push_route('/all')
         
             
 class Router():
